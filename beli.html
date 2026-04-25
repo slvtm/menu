@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja | Savoria Bistro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    SAVORIA<span>BISTRO</span>
+                </a>
+            </div>
+            <ul>
+                <li><a href="index.html">Menu</a></li>
+                <li class="cart-wrapper">
+                    <a href="beli.html" class="cart-icon">
+                        🛒 <span id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+<section class="cart-section">
+        <div class="cart-container">
+            <div class="cart-items" id="cart-list">
+                </div>
+
+            <div class="cart-summary">
+                <h3>Detail Pengiriman</h3>
+                <div class="shipping-form">
+                    <div class="input-group" style="margin-bottom: 15px;">
+                        <label style="display:block; font-size:0.9rem; margin-bottom:5px;">Nama Lengkap</label>
+                        <input type="text" id="nama-pembeli" placeholder="Nama penerima..." style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                    </div>
+                    
+                    <div class="input-group" style="margin-bottom: 15px;">
+                        <label style="display:block; font-size:0.9rem; margin-bottom:5px;">Metode Pembayaran</label>
+                        <select id="metode-bayar" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; background:white;">
+                            <option value="">Pilih Pembayaran...</option>
+                            <option value="Transfer Bank">Transfer Bank (BCA/Mandiri)</option>
+                            <option value="E-Wallet">E-Wallet (Dana/OVO/GoPay)</option>
+                            <option value="COD">Bayar di Tempat (COD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+                <h3>Ringkasan</h3>
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="subtotal">Rp 0</span>
+                </div>
+                <div class="summary-line">
+                    <span>Biaya Layanan</span>
+                    <span>Rp 2.000</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total Bayar</span>
+                    <strong id="total-bayar">Rp 0</strong>
+                </div>
+                
+                <button class="btn-checkout" onclick="prosesBayar()">Konfirmasi & Bayar</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Savoria Bistro. Crafted by Silvi - DKV SMKN 8 Jember.</p>
+    </footer>
+
+    <div id="qr-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:9999; justify-content:center; align-items:center;">
+    <div style="background:white; padding:20px; border-radius:15px; text-align:center;">
+        <h2 id="qr-title">Pembayaran</h2>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SAVORIA" alt="QR Code">
+        <br><br>
+        <button onclick="selesai()" style="padding:10px 20px; background:orange; color:white; border:none; border-radius:5px; cursor:pointer;">Konfirmasi Sudah Bayar</button>
+        <button onclick="tutupModal()" style="margin-left:10px; background:#ccc; border:none; padding:10px; border-radius:5px; cursor:pointer;">Batal</button>
+    </div>
+</div>
+
+    <script>
+    // Fungsi untuk menampilkan data keranjang
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem('savoriaCart')) || [];
+        const cartList = document.getElementById('cart-list');
+        const subtotalElement = document.getElementById('subtotal');
+        const totalBayarElement = document.getElementById('total-bayar');
+        
+        let total = 0;
+        cartList.innerHTML = `<h3>Keranjang Belanja (${cart.length} Item)</h3>`;
+
+        if (cart.length === 0) {
+            cartList.innerHTML += `<p style="text-align:center; padding:20px;">Keranjang kosong.</p>`;
+        } else {
+            cart.forEach((item, index) => {
+                total += item.harga;
+                cartList.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.gambar}" alt="${item.nama}" style="width:80px; border-radius:10px;">
+                        <div class="item-info">
+                            <h4>${item.nama}</h4>
+                            <p>Rp ${item.harga.toLocaleString('id-ID')}</p>
+                            <button onclick="hapusItem(${index})" style="color:red; background:none; border:none; cursor:pointer;">Hapus</button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        subtotalElement.innerText = 'Rp ' + total.toLocaleString('id-ID');
+        let finalTotal = total > 0 ? total + 2000 : 0;
+        totalBayarElement.innerText = 'Rp ' + finalTotal.toLocaleString('id-ID');
+        document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    // FUNGSI UTAMA UNTUK BAYAR
+    function prosesBayar() {
+        const cart = JSON.parse(localStorage.getItem('savoriaCart')) || [];
+        const nama = document.getElementById('nama-pembeli').value;
+        const metode = document.getElementById('metode-bayar').value;
+
+        if (cart.length === 0) {
+            alert('Pilih menu dulu di halaman Menu!');
+            return;
+        }
+        if (nama === "" || metode === "") {
+            alert('Isi Nama dan Pilih Metode Bayar dulu ya!');
+            return;
+        }
+
+        // Jika pilih Transfer atau E-Wallet, munculkan MODAL QR
+        if (metode === "Transfer Bank" || metode === "E-Wallet") {
+            document.getElementById('qr-modal').style.display = 'flex';
+            document.getElementById('qr-title').innerText = "Scan untuk " + metode;
+        } else {
+            alert('Pesanan COD Berhasil!');
+            selesai();
+        }
+    }
+
+    function hapusItem(index) {
+        let cart = JSON.parse(localStorage.getItem('savoriaCart'));
+        cart.splice(index, 1);
+        localStorage.setItem('savoriaCart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    function tutupModal() {
+        document.getElementById('qr-modal').style.display = 'none';
+    }
+
+    function selesai() {
+        localStorage.removeItem('savoriaCart');
+        window.location.href = 'index.html';
+    }
+
+    // Jalankan render saat halaman loading
+    window.onload = renderCart;
+</script>
+
+</body>
+</html>

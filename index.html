@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savoria Bistro | Cita Rasa Autentik</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    SAVORIA<span>BISTRO</span>
+                </a>
+            </div>
+            <ul>
+                <li><a href="index.html" class="active">Menu</a></li>
+                <li class="cart-wrapper">
+                    <a href="beli.html" class="cart-icon">
+                        🛒 <span id="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+   <section id="menu" class="menu-section">
+    <h2 class="section-title">Menu Andalan</h2>
+    <div class="menu-container">
+        <div class="menu-card-modern">
+            <div class="card-content">
+                <div class="text-side">
+                    <h3>Salad Segar Premium</h3>
+                    <p>Sensasi sayuran organik segar dengan dressing khas bistro yang bikin nagih...</p>
+                    <span class="price-tag">45.000</span>
+                </div>
+                <div class="image-side">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500" alt="Salad">
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn-tambah" onclick="tambahItem('Salad Segar Premium', 45000, '...')">Tambah</button>
+                <button class="btn-beli-now" onclick="beliSekarang('Salad Segar Premium', 45000, '...')">Beli</button>
+            </div>
+        </div>
+
+        <div class="menu-card-modern">
+            <div class="card-content">
+                <div class="text-side">
+                    <h3>Pancake Berry</h3>
+                    <p>Menu wajib pecinta manis. Pancake lembut dengan topping berry segar...</p>
+                    <span class="price-tag">55.000</span>
+                </div>
+                <div class="image-side">
+                    <img src="https://i.pinimg.com/736x/64/6c/2a/646c2aa2c4db98843f3770f93a3ba05d.jpg" alt="Pancake">
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn-tambah" onclick="tambahItem('Pancake Berry', 55000, '...')">Tambah</button>
+                <button class="btn-beli-now" onclick="beliSekarang('Pancake Berry', 55000, '...')">Beli</button>
+            </div>
+        </div>
+
+        <div class="menu-card-modern">
+            <div class="card-content">
+                <div class="text-side">
+                    <h3>Steak Iga Bakar</h3>
+                    <p>Daging sapi pilihan dengan bumbu rempah yang meresap sempurna...</p>
+                    <span class="price-tag">120.000</span>
+                </div>
+                <div class="image-side">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=500" alt="Steak">
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn-tambah" onclick="tambahItem('Steak Iga Bakar', 120000, '...')">Tambah</button>
+                <button class="btn-beli-now" onclick="beliSekarang('Steak Iga Bakar', 120000, '...')">Beli</button>
+            </div>
+        </div>
+
+        <div class="menu-card-modern">
+            <div class="card-content">
+                <div class="text-side">
+                    <h3>Es Lychee Sensation</h3>
+                    <p>Perpaduan buah leci segar dan sirup rahasia yang dinginnya nendang banget...</p>
+                    <span class="price-tag">25.000</span>
+                </div>
+                <div class="image-side">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=500" alt="Lychee Drink">
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn-tambah" onclick="tambahItem('Es Lychee Sensation', 25000, '...')">Tambah</button>
+                <button class="btn-beli-now" onclick="beliSekarang('Es Lychee Sensation', 25000, '...')">Beli</button>
+            </div>
+        </div>
+
+        <div class="menu-card-modern">
+            <div class="card-content">
+                <div class="text-side">
+                    <h3>Chicken Cordon Bleu</h3>
+                    <p>Daging ayam pilihan dengan isian keju lumer dan smoke beef yang gurih...</p>
+                    <span class="price-tag">75.000</span>
+                </div>
+                <div class="image-side">
+                    <img src="https://i.pinimg.com/1200x/50/1c/49/501c49058da76b6eced2f82a4caf6d9b.jpg" alt="Cordon Bleu">
+                </div>
+            </div>
+            <class class="card-footer">
+                <button class="btn-tambah" onclick="tambahItem('Chicken Cordon Bleu', 75000, '...')">Tambah</button>
+                <button class="btn-beli-now" onclick="beliSekarang('Chicken Cordon Bleu', 75000, '...')">Beli</button>
+            </class>
+        </div>
+
+        <div class="menu-card-modern">
+            <div class="card-content">
+                <div class="text-side">
+                    <h3>Fettuccine Carbonara</h3>
+                    <p>Pasta creamy dengan saus putih telur original Italia dan taburan parmesan...</p>
+                    <span class="price-tag">65.000</span>
+                </div>
+                <div class="image-side">
+                    <img src="https://i.pinimg.com/736x/d5/bc/d9/d5bcd952217c7475fa4a08760d427266.jpg" alt="Pasta">
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn-tambah" onclick="tambahItem('Fettuccine Carbonara', 65000, '...')">Tambah</button>
+                <button class="btn-beli-now" onclick="beliSekarang('Fettuccine Carbonara', 65000, '...')">Beli</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer id="contact">
+        <p>&copy; 2026 Savoria Bistro. Dibuat dengan cinta untuk pecinta kuliner.</p>
+    </footer>
+
+    <script>
+    function updateNavbar() {
+        let cart = JSON.parse(localStorage.getItem('savoriaCart')) || [];
+        document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    function tambahItem(nama, harga, gambar) {
+        let cart = JSON.parse(localStorage.getItem('savoriaCart')) || [];
+        cart.push({ nama: nama, harga: harga, gambar: gambar });
+        localStorage.setItem('savoriaCart', JSON.stringify(cart));
+        updateNavbar();
+        alert(nama + " ditambahkan ke keranjang!");
+    }
+
+    function beliSekarang(nama, harga, gambar) {
+        // Tambahkan ke keranjang dulu
+        let cart = JSON.parse(localStorage.getItem('savoriaCart')) || [];
+        cart.push({ nama: nama, harga: harga, gambar: gambar });
+        localStorage.setItem('savoriaCart', JSON.stringify(cart));
+        
+        // Langsung arahkan ke halaman beli.html
+        window.location.href = "beli.html";
+    }
+
+    window.onload = updateNavbar;
+
+
+    </script>
+
+</body>
+</html>
